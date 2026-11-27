@@ -1,0 +1,102 @@
+{
+  "repo": "Namra7-x/awesome-ai-generated-websites",
+  "base_url": "https://namra7-x.github.io/awesome-ai-generated-websites",
+  "sites": [
+    {
+      "slug": "bejaman",
+      "name": "Bejaman — Nudge Folio",
+      "tagline": "Product designer portfolio in Chicago with clean editorial layout.",
+      "category": "Portfolio & Studio",
+      "stack": ["React", "TypeScript", "Vite"],
+      "zip": "archives/bejaman.zip"
+    },
+    {
+      "slug": "kai-mercer",
+      "name": "Kai Mercer Studio",
+      "tagline": "Digital design studio & interactive portfolio showcase.",
+      "category": "Portfolio & Studio",
+      "stack": ["React", "TypeScript", "Vite"],
+      "zip": "archives/kai-mercer.zip"
+    },
+    {
+      "slug": "dsgners",
+      "name": "Dsgners®",
+      "tagline": "Online platform and community showcase for modern designers.",
+      "category": "Portfolio & Studio",
+      "stack": ["React", "Tailwind CSS", "Vite"],
+      "zip": "archives/dsgners.zip"
+    },
+    {
+      "slug": "roamkind",
+      "name": "Roamkind",
+      "tagline": "Extraordinary journeys, made personal — luxury travel experience.",
+      "category": "Travel & Lifestyle",
+      "stack": ["React", "TypeScript", "Vite"],
+      "zip": "archives/roamkind.zip"
+    },
+    {
+      "slug": "sippa",
+      "name": "Sippa",
+      "tagline": "A new standard of freshness in every sip — beverage brand storefront.",
+      "category": "E-Commerce & Brand",
+      "stack": ["React", "Tailwind CSS", "Vite"],
+      "zip": "archives/sippa.zip"
+    },
+    {
+      "slug": "family-industries",
+      "name": "Family Industries",
+      "tagline": "Merch Redefined — bold custom apparel and merch landing page.",
+      "category": "E-Commerce & Brand",
+      "stack": ["React", "Tailwind CSS", "Vite"],
+      "zip": "archives/family-industries.zip"
+    },
+    {
+      "slug": "studify",
+      "name": "Studify",
+      "tagline": "Learn Smarter. Grow Faster. Succeed Anywhere — modern EdTech platform.",
+      "category": "SaaS & EdTech",
+      "stack": ["React", "Tailwind CSS", "Vite"],
+      "zip": "archives/studify.zip"
+    },
+    {
+      "slug": "moondu",
+      "name": "Moondu",
+      "tagline": "Create new experiences with ways of perfect learning.",
+      "category": "SaaS & EdTech",
+      "stack": ["React", "Tailwind CSS", "Vite"],
+      "zip": "archives/moondu.zip"
+    },
+    {
+      "slug": "carbon",
+      "name": "Carbon",
+      "tagline": "Level up your aesthetic experiments — sleek creative tool landing page.",
+      "category": "SaaS & EdTech",
+      "stack": ["React", "Tailwind CSS", "Vite"],
+      "zip": "archives/carbon.zip"
+    },
+    {
+      "slug": "star-cats",
+      "name": "Star Cats",
+      "tagline": "Tap to earn beyond the stars — playful cosmic web game showcase.",
+      "category": "Gaming & Interactive",
+      "stack": ["React", "Tailwind CSS", "Vite"],
+      "zip": "archives/star-cats.zip"
+    },
+    {
+      "slug": "the-round-up",
+      "name": "The Round Up",
+      "tagline": "Pretty Little Marketer — curated editorial marketing hub.",
+      "category": "Media & Community",
+      "stack": ["React", "Tailwind CSS", "Vite"],
+      "zip": "archives/the-round-up.zip"
+    },
+    {
+      "slug": "amaeya",
+      "name": "amaeya",
+      "tagline": "Empowering conversations that humanize our world.",
+      "category": "Media & Community",
+      "stack": ["React", "Tailwind CSS", "Vite"],
+      "zip": "archives/amaeya.zip"
+    }
+  ]
+}
