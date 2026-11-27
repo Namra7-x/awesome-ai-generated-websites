@@ -38,47 +38,12 @@ jobs:
         run: python scripts/generate_gallery.py
 
       - name: Build all archived websites
-        run: |
-          set -e
-          WORKSPACE_DIR="$PWD"
-          python -c '
-          import json, pathlib, shutil, subprocess, zipfile
-
-          root = pathlib.Path(".").resolve()
-          data = json.loads((root / "sites.json").read_text(encoding="utf-8"))
-          repo_name = data["repo"].split("/", 1)[1]
-          build_root = pathlib.Path("/tmp/site-builds")
-          if build_root.exists():
-              shutil.rmtree(build_root)
-
-          for site in data["sites"]:
-              slug = site["slug"]
-              zip_path = root / site["zip"]
-              print(f"=== Building {slug} from {zip_path} ===")
-              work = build_root / slug
-              work.mkdir(parents=True, exist_ok=True)
-              with zipfile.ZipFile(zip_path) as zf:
-                  zf.extractall(work)
-
-              # Handle zips that wrap files in a single top-level folder
-              entries = [p for p in work.iterdir() if p.name != "__MACOSX"]
-              project_dir = entries[0] if len(entries) == 1 and entries[0].is_dir() else work
-
-              subprocess.run(
-                  ["npm", "install", "--no-audit", "--no-fund", "--legacy-peer-deps"],
-                  cwd=project_dir,
-                  check=True,
-              )
-              out_dir = root / "_site" / slug
-              subprocess.run(
-                  ["npx", "vite", "build", f"--base=/{repo_name}/{slug}/", f"--outDir={out_dir}"],
-                  cwd=project_dir,
-                  check=True,
-              )
-          '
+        run: python scripts/build_sites.py
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
+        with:
+          enablement: true
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3

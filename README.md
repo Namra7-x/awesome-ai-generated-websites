@@ -2,13 +2,13 @@
 
 # 🌐 Awesome AI-Generated Websites [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
 
-[![Live Showcase](https://img.shields.io/badge/Live_Showcase-GitHub_Pages-6366f1?style=for-the-badge&logo=github)](https://namra7-x.github.io/awesome-ai-generated-websites/)
-[![Sites Count](https://img.shields.io/badge/Curated_Sites-12-10b981?style=for-the-badge)](./sites.json)
+[![Live Showcase](https://img.shields.io/badge/Live_Showcase-Explore_All_12_Sites-6366f1?style=for-the-badge&logo=github)](https://namra7-x.github.io/awesome-ai-generated-websites/)
+[![Curated Sites](https://img.shields.io/badge/Curated_Sites-12-10b981?style=for-the-badge)](./sites.json)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](./LICENSE)
 
-**A curated, searchable showcase of modern websites designed & built by AI agents — complete with live interactive demos and downloadable source archives.**
+**A curated list of modern, production-style websites designed and built by AI agents — with live interactive demos and downloadable React, TypeScript, and Tailwind CSS source archives.**
 
-[🚀 **Browse Live Showcase**](https://namra7-x.github.io/awesome-ai-generated-websites/) • [📂 **Explore Archives**](./archives) • [➕ **Add a New Site**](#how-to-add-a-new-site)
+[🚀 **Browse Live Showcase**](https://namra7-x.github.io/awesome-ai-generated-websites/) • [📂 **Download Archives**](./archives) • [🤝 **Contribute**](./CONTRIBUTING.md)
 
 </div>
 
@@ -16,79 +16,77 @@
 
 ## Table of Contents
 
-- [Live Showcase](#live-showcase)
-- [Curated Websites](#curated-websites)
-  - [Portfolio & Studio](#portfolio--studio)
-  - [SaaS & EdTech](#saas--edtech)
-  - [E-Commerce & Brand](#e-commerce--brand)
+- [Interactive Live Showcase](#interactive-live-showcase)
+- [Curated AI-Generated Websites](#curated-ai-generated-websites)
+  - [Portfolio & Design Studios](#portfolio--design-studios)
+  - [SaaS, AI Tools & EdTech](#saas-ai-tools--edtech)
+  - [E-Commerce & Brand Storefronts](#e-commerce--brand-storefronts)
   - [Travel & Lifestyle](#travel--lifestyle)
-  - [Gaming & Interactive](#gaming--interactive)
+  - [Gaming & Interactive Experiences](#gaming--interactive-experiences)
   - [Media & Community](#media--community)
-- [Run Any Site Locally](#run-any-site-locally)
-- [How to Add a New Site](#how-to-add-a-new-site)
+- [Run Any Website Locally](#run-any-website-locally)
 - [Contributing](#contributing)
 - [License](#license)
 
 ---
 
-## Live Showcase
+## Interactive Live Showcase
 
-Every website in this repository is **automatically built and deployed to GitHub Pages** via [GitHub Actions](./.github/workflows/deploy.yml) — keeping the repository lightweight with `.zip` archives while giving every project a fast, permanent live URL.
+Browse, search, and filter all curated AI-generated websites in one place with instant live previews:
 
-👉 **[Open the Interactive Search & Filter Gallery](https://namra7-x.github.io/awesome-ai-generated-websites/)**
+👉 **[Open the Live Showcase Gallery](https://namra7-x.github.io/awesome-ai-generated-websites/)**
 
 ---
 
-## Curated Websites
+## Curated AI-Generated Websites
 
-### Portfolio & Studio
+### Portfolio & Design Studios
 
-| Website | Description | Stack | Live Demo | Source |
+| Website | Description | Tech Stack | Live Demo | Source |
 | :--- | :--- | :--- | :---: | :---: |
-| **Bejaman — Nudge Folio** | Product designer portfolio in Chicago with clean editorial layout. | React, TypeScript, Vite | [Live Demo](https://namra7-x.github.io/awesome-ai-generated-websites/bejaman/) | [bejaman.zip](./archives/bejaman.zip) |
-| **Kai Mercer Studio** | Digital design studio & interactive portfolio showcase. | React, TypeScript, Vite | [Live Demo](https://namra7-x.github.io/awesome-ai-generated-websites/kai-mercer/) | [kai-mercer.zip](./archives/kai-mercer.zip) |
-| **Dsgners®** | Online platform and community showcase for modern designers. | React, Tailwind CSS, Vite | [Live Demo](https://namra7-x.github.io/awesome-ai-generated-websites/dsgners/) | [dsgners.zip](./archives/dsgners.zip) |
+| **Bejaman — Nudge Folio** | Clean editorial product designer portfolio with smooth motion and responsive layout. | React, TypeScript, Vite | [Live Demo](https://namra7-x.github.io/awesome-ai-generated-websites/bejaman/) | [bejaman.zip](./archives/bejaman.zip) |
+| **Kai Mercer Studio** | Digital design studio and interactive creative portfolio showcase. | React, TypeScript, Vite | [Live Demo](https://namra7-x.github.io/awesome-ai-generated-websites/kai-mercer/) | [kai-mercer.zip](./archives/kai-mercer.zip) |
+| **Dsgners®** | Online platform and community showcase built for modern digital designers. | React, Tailwind CSS, Vite | [Live Demo](https://namra7-x.github.io/awesome-ai-generated-websites/dsgners/) | [dsgners.zip](./archives/dsgners.zip) |
 
-### SaaS & EdTech
+### SaaS, AI Tools & EdTech
 
-| Website | Description | Stack | Live Demo | Source |
+| Website | Description | Tech Stack | Live Demo | Source |
 | :--- | :--- | :--- | :---: | :---: |
-| **Studify** | Learn Smarter. Grow Faster. Succeed Anywhere — modern EdTech platform. | React, Tailwind CSS, Vite | [Live Demo](https://namra7-x.github.io/awesome-ai-generated-websites/studify/) | [studify.zip](./archives/studify.zip) |
-| **Moondu** | Create new experiences with ways of perfect learning. | React, Tailwind CSS, Vite | [Live Demo](https://namra7-x.github.io/awesome-ai-generated-websites/moondu/) | [moondu.zip](./archives/moondu.zip) |
-| **Carbon** | Level up your aesthetic experiments — sleek creative tool landing page. | React, Tailwind CSS, Vite | [Live Demo](https://namra7-x.github.io/awesome-ai-generated-websites/carbon/) | [carbon.zip](./archives/carbon.zip) |
+| **Studify** | Modern EdTech learning platform landing page focused on smart study workflows. | React, Tailwind CSS, Vite | [Live Demo](https://namra7-x.github.io/awesome-ai-generated-websites/studify/) | [studify.zip](./archives/studify.zip) |
+| **Moondu** | Interactive educational platform showcasing modern digital learning experiences. | React, Tailwind CSS, Vite | [Live Demo](https://namra7-x.github.io/awesome-ai-generated-websites/moondu/) | [moondu.zip](./archives/moondu.zip) |
+| **Carbon** | Sleek creative tool and aesthetic experiment landing page with bold typography. | React, Tailwind CSS, Vite | [Live Demo](https://namra7-x.github.io/awesome-ai-generated-websites/carbon/) | [carbon.zip](./archives/carbon.zip) |
 
-### E-Commerce & Brand
+### E-Commerce & Brand Storefronts
 
-| Website | Description | Stack | Live Demo | Source |
+| Website | Description | Tech Stack | Live Demo | Source |
 | :--- | :--- | :--- | :---: | :---: |
-| **Sippa** | A new standard of freshness in every sip — beverage brand storefront. | React, Tailwind CSS, Vite | [Live Demo](https://namra7-x.github.io/awesome-ai-generated-websites/sippa/) | [sippa.zip](./archives/sippa.zip) |
-| **Family Industries** | Merch Redefined — bold custom apparel and merch landing page. | React, Tailwind CSS, Vite | [Live Demo](https://namra7-x.github.io/awesome-ai-generated-websites/family-industries/) | [family-industries.zip](./archives/family-industries.zip) |
+| **Sippa** | Modern beverage brand storefront with crisp product storytelling and animations. | React, Tailwind CSS, Vite | [Live Demo](https://namra7-x.github.io/awesome-ai-generated-websites/sippa/) | [sippa.zip](./archives/sippa.zip) |
+| **Family Industries** | Bold custom apparel and merchandise storefront landing page. | React, Tailwind CSS, Vite | [Live Demo](https://namra7-x.github.io/awesome-ai-generated-websites/family-industries/) | [family-industries.zip](./archives/family-industries.zip) |
 
 ### Travel & Lifestyle
 
-| Website | Description | Stack | Live Demo | Source |
+| Website | Description | Tech Stack | Live Demo | Source |
 | :--- | :--- | :--- | :---: | :---: |
-| **Roamkind** | Extraordinary journeys, made personal — luxury travel experience. | React, TypeScript, Vite | [Live Demo](https://namra7-x.github.io/awesome-ai-generated-websites/roamkind/) | [roamkind.zip](./archives/roamkind.zip) |
+| **Roamkind** | Luxury travel and personalized journey showcase with immersive visual sections. | React, TypeScript, Vite | [Live Demo](https://namra7-x.github.io/awesome-ai-generated-websites/roamkind/) | [roamkind.zip](./archives/roamkind.zip) |
 
-### Gaming & Interactive
+### Gaming & Interactive Experiences
 
-| Website | Description | Stack | Live Demo | Source |
+| Website | Description | Tech Stack | Live Demo | Source |
 | :--- | :--- | :--- | :---: | :---: |
-| **Star Cats** | Tap to earn beyond the stars — playful cosmic web game showcase. | React, Tailwind CSS, Vite | [Live Demo](https://namra7-x.github.io/awesome-ai-generated-websites/star-cats/) | [star-cats.zip](./archives/star-cats.zip) |
+| **Star Cats** | Playful cosmic tap-to-earn web game showcase with vibrant UI components. | React, Tailwind CSS, Vite | [Live Demo](https://namra7-x.github.io/awesome-ai-generated-websites/star-cats/) | [star-cats.zip](./archives/star-cats.zip) |
 
 ### Media & Community
 
-| Website | Description | Stack | Live Demo | Source |
+| Website | Description | Tech Stack | Live Demo | Source |
 | :--- | :--- | :--- | :---: | :---: |
-| **The Round Up** | Pretty Little Marketer — curated editorial marketing hub. | React, Tailwind CSS, Vite | [Live Demo](https://namra7-x.github.io/awesome-ai-generated-websites/the-round-up/) | [the-round-up.zip](./archives/the-round-up.zip) |
-| **amaeya** | Empowering conversations that humanize our world. | React, Tailwind CSS, Vite | [Live Demo](https://namra7-x.github.io/awesome-ai-generated-websites/amaeya/) | [amaeya.zip](./archives/amaeya.zip) |
+| **The Round Up** | Curated editorial marketing hub and newsletter-style media landing page. | React, Tailwind CSS, Vite | [Live Demo](https://namra7-x.github.io/awesome-ai-generated-websites/the-round-up/) | [the-round-up.zip](./archives/the-round-up.zip) |
+| **amaeya** | Community storytelling and conversation platform with warm editorial design. | React, Tailwind CSS, Vite | [Live Demo](https://namra7-x.github.io/awesome-ai-generated-websites/amaeya/) | [amaeya.zip](./archives/amaeya.zip) |
 
 ---
 
-## Run Any Site Locally
+## Run Any Website Locally
 
-1. Download any `.zip` from [`archives/`](./archives) (or clone the repo).
-2. Unzip the site you want to inspect and start the dev server:
+Want to inspect or customize any project on your machine? Download any `.zip` from [`archives/`](./archives) (or clone the repository) and run:
 
 ```bash
 unzip archives/bejaman.zip -d bejaman
@@ -99,31 +97,18 @@ npm run dev
 
 ---
 
-## How to Add a New Site
-
-This repo is built to scale cleanly as you collect more AI-generated websites:
-
-1. Place your new Vite/React `.zip` archive inside [`archives/`](./archives) (for example, `archives/my-new-site.zip`).
-2. Add an entry to [`sites.json`](./sites.json):
-   ```json
-   {
-     "slug": "my-new-site",
-     "name": "My New Site",
-     "tagline": "Short description of what the site does.",
-     "category": "Portfolio & Studio",
-     "stack": ["React", "Tailwind CSS", "Vite"],
-     "zip": "archives/my-new-site.zip"
-   }
-   ```
-3. Add a row to `README.md` and push to `main`.
-4. GitHub Actions will automatically build and publish the new live demo at `https://namra7-x.github.io/awesome-ai-generated-websites/my-new-site/`.
-
----
-
 ## Contributing
 
-Contributions, new AI-generated site archives, and UI improvements to the showcase gallery are always welcome! Feel free to open a Pull Request or an Issue.
+Have an impressive AI-generated website you'd like featured? Read the [Contribution Guidelines](./CONTRIBUTING.md) and open a Pull Request!
 
 ## License
 
-This project is licensed under the [MIT License](./LICENSE).
+This repository is open-source under the [MIT License](./LICENSE).
+
+---
+
+<div align="center">
+
+⭐ **If you found this collection inspiring or useful, consider giving the repo a star!**
+
+</div>
