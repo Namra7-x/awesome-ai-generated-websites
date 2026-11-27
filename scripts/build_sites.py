@@ -50,6 +50,47 @@ def repair_missing_assets(project_dir: pathlib.Path) -> None:
                 target.write_bytes(PLACEHOLDER_PNG)
 
 
+def rewrite_public_paths(project_dir: pathlib.Path, base_prefix: str) -> None:
+    """Prefix root-relative references to files in public/ so subpath hosting works."""
+    public_dir = project_dir / "public"
+    if not public_dir.exists():
+        return
+
+    public_rels = sorted(
+        (
+            "/" + p.relative_to(public_dir).as_posix()
+            for p in public_dir.rglob("*")
+            if p.is_file()
+        ),
+        key=len,
+        reverse=True,
+    )
+    if not public_rels:
+        return
+
+    targets = [project_dir / "index.html"]
+    src_dir = project_dir / "src"
+    if src_dir.exists():
+        targets.extend(
+            p for p in src_dir.rglob("*")
+            if p.is_file() and p.suffix in {".ts", ".tsx", ".js", ".jsx", ".css", ".html"}
+        )
+
+    clean_base = base_prefix.rstrip("/")
+    for file_path in targets:
+        if not file_path.exists():
+            continue
+        text = file_path.read_text(encoding="utf-8", errors="ignore")
+        updated = text
+        for rel in public_rels:
+            prefixed = f"{clean_base}{rel}"
+            for quote in ('"', "'", "`"):
+                updated = updated.replace(f"{quote}{rel}{quote}", f"{quote}{prefixed}{quote}")
+            updated = updated.replace(f"url({rel})", f"url({prefixed})")
+        if updated != text:
+            file_path.write_text(updated, encoding="utf-8")
+
+
 def build_one(site: dict, repo_name: str, build_root: pathlib.Path) -> None:
     """Extract a single site archive, repair missing assets if needed, and run vite build."""
     slug = site["slug"]
@@ -67,7 +108,9 @@ def build_one(site: dict, repo_name: str, build_root: pathlib.Path) -> None:
     entries = [p for p in work.iterdir() if p.name != "__MACOSX"]
     project_dir = entries[0] if len(entries) == 1 and entries[0].is_dir() else work
 
+    base_prefix = f"/{repo_name}/{slug}/"
     repair_missing_assets(project_dir)
+    rewrite_public_paths(project_dir, base_prefix)
 
     npm_cmd = "npm.cmd" if sys.platform == "win32" else "npm"
     npx_cmd = "npx.cmd" if sys.platform == "win32" else "npx"
@@ -79,7 +122,7 @@ def build_one(site: dict, repo_name: str, build_root: pathlib.Path) -> None:
     )
     out_dir = OUT_ROOT / slug
     subprocess.run(
-        [npx_cmd, "vite", "build", f"--base=/{repo_name}/{slug}/", f"--outDir={out_dir}"],
+        [npx_cmd, "vite", "build", f"--base={base_prefix}", f"--outDir={out_dir}"],
         cwd=project_dir,
         check=True,
     )
