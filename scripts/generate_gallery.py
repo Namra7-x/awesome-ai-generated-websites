@@ -10,15 +10,15 @@ OUT_DIR = ROOT / "_site"
 
 # Deterministic accent pairs used as fallback before/if a screenshot loads
 PREVIEW_ACCENTS = [
-    ("#EBFFA5", "#171918"),
-    ("#FFA5DB", "#171918"),
-    ("#A5D8FF", "#171918"),
-    ("#B4BDBA", "#171918"),
+    ("#94B300", "#EBFFA5"),
+    ("#D9469B", "#FFA5DB"),
+    ("#0284C7", "#A5D8FF"),
+    ("#444947", "#B4BDBA"),
 ]
 
 
 def build_gallery() -> None:
-    """Read sites.json and render a searchable, filterable a1.gallery-inspired showcase page."""
+    """Read sites.json and render a light-first, theme-toggleable a1.gallery-inspired showcase."""
     data = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
     repo = data["repo"]
     sites = data["sites"]
@@ -48,7 +48,7 @@ def build_gallery() -> None:
         tagline = html.escape(site["tagline"])
         cat = html.escape(site["category"])
         zip_path = html.escape(site["zip"])
-        accent, _ = PREVIEW_ACCENTS[idx % len(PREVIEW_ACCENTS)]
+        light_acc, dark_acc = PREVIEW_ACCENTS[idx % len(PREVIEW_ACCENTS)]
         stack_tags = "".join(
             f'<span class="stack-tag">{html.escape(t)}</span>'
             for t in site.get("stack", [])
@@ -67,7 +67,7 @@ def build_gallery() -> None:
                 <span class="chrome-dots"><i></i><i></i><i></i></span>
                 <span class="chrome-url">/{slug}/</span>
               </div>
-              <div class="preview-stage" style="--card-accent: {accent};">
+              <div class="preview-stage" style="--card-accent-light: {light_acc}; --card-accent-dark: {dark_acc};">
                 <span class="preview-monogram" aria-hidden="true">{initials}</span>
                 <img class="preview-img" src="./previews/{slug}.jpg" alt="{name} live preview" loading="lazy" onerror="this.style.display='none'" />
                 <div class="preview-scrim"></div>
@@ -101,10 +101,10 @@ def build_gallery() -> None:
                 s = cat_sites[t_idx]
                 s_slug = html.escape(s["slug"])
                 s_name = html.escape(s["name"])
-                t_accent, _ = PREVIEW_ACCENTS[(c_idx + t_idx) % len(PREVIEW_ACCENTS)]
+                l_acc, d_acc = PREVIEW_ACCENTS[(c_idx + t_idx) % len(PREVIEW_ACCENTS)]
                 t_init = html.escape("".join(w[0] for w in s["name"].split()[:2]).upper())
                 tiles.append(
-                    f'<div class="collection-tile" style="--tile-accent:{t_accent};">'
+                    f'<div class="collection-tile" style="--tile-accent-light:{l_acc}; --tile-accent-dark:{d_acc};">'
                     f'<span>{t_init}</span>'
                     f'<img src="./previews/{s_slug}.jpg" alt="{s_name}" loading="lazy" onerror="this.style.display=\'none\'" />'
                     f'</div>'
@@ -128,39 +128,81 @@ def build_gallery() -> None:
     )
 
     page = f"""<!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Awesome AI-Generated Websites · Showcase Gallery</title>
   <meta name="description" content="A curated collection of {len(sites)} websites built by AI agents, with live demos and downloadable source archives." />
+  <script>
+    (function() {{
+      try {{
+        var saved = localStorage.getItem('a1-theme');
+        if (saved === 'dark' || saved === 'light') {{
+          document.documentElement.setAttribute('data-theme', saved);
+        }}
+      }} catch (e) {{}}
+    }})();
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <style>
-    :root {{
-      --color-0: #101211;
-      --color-50: #171918;
-      --color-100: #1d1f1e;
-      --color-150: #242625;
-      --color-200: #2b2e2d;
-      --color-300: #373b39;
-      --color-400: #444947;
-      --color-500: #63706b;
-      --color-600: #74817d;
-      --color-700: #8f9e99;
-      --color-800: #b4bdba;
-      --color-900: #e9ebea;
-      --color-1000: #fafcfb;
-      --color-primary: #ffa5db;
-      --color-secondary: #ebffa5;
-      --fill-subtle: rgba(255, 255, 255, 0.06);
-      --fill-hover: rgba(255, 255, 255, 0.10);
-      --hairline: rgba(255, 255, 255, 0.08);
+    :root,
+    html[data-theme="light"] {{
+      --bg: #fafcfb;
+      --bg-sticky: rgba(250, 252, 251, 0.92);
+      --surface: #ffffff;
+      --surface-hover: #f3f5f4;
+      --surface-muted: #eef1f0;
+      --surface-muted-hover: #e3e7e5;
+      --text: #101211;
+      --text-secondary: #444947;
+      --text-muted: #63706b;
+      --text-subtle: #74817d;
+      --hairline: rgba(16, 18, 17, 0.08);
+      --hairline-strong: rgba(16, 18, 17, 0.14);
+      --card-shadow: 0 1px 2px rgba(16, 18, 17, 0.04), 0 8px 24px -12px rgba(16, 18, 17, 0.08);
+      --card-shadow-hover: 0 4px 12px rgba(16, 18, 17, 0.06), 0 16px 32px -12px rgba(16, 18, 17, 0.12);
+      --pill-active-bg: #101211;
+      --pill-active-text: #fafcfb;
+      --btn-primary-bg: #101211;
+      --btn-primary-bg-hover: #242625;
+      --btn-primary-text: #fafcfb;
+      --hero-gradient: linear-gradient(127deg, #101211 10%, #c93b8c 30%, #101211 54%, #5e7f00 76%, #101211 94%);
+      --pro-inner-bg: #ffffff;
+      --pro-text: #101211;
+      --accent-lime: #ebffa5;
+      --accent-pink: #ffa5db;
       --page-gutter: 5vw;
       --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
       --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+    }}
+
+    html[data-theme="dark"] {{
+      --bg: #101211;
+      --bg-sticky: rgba(16, 18, 17, 0.92);
+      --surface: #171918;
+      --surface-hover: #1d1f1e;
+      --surface-muted: #242625;
+      --surface-muted-hover: #2b2e2d;
+      --text: #fafcfb;
+      --text-secondary: #b4bdba;
+      --text-muted: #8f9e99;
+      --text-subtle: #74817d;
+      --hairline: rgba(255, 255, 255, 0.07);
+      --hairline-strong: rgba(255, 255, 255, 0.14);
+      --card-shadow: none;
+      --card-shadow-hover: 0 10px 28px -12px rgba(0, 0, 0, 0.45);
+      --pill-active-bg: linear-gradient(rgba(255, 255, 255, 0.35), rgba(0, 0, 0, 0)), #fafcfb;
+      --pill-active-text: #101211;
+      --btn-primary-bg: linear-gradient(rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0.04)), #b4bdba;
+      --btn-primary-bg-hover: #fafcfb;
+      --btn-primary-text: #101211;
+      --hero-gradient: linear-gradient(127deg, rgb(233, 235, 234) 16%, rgb(255, 165, 219) 21%, rgb(113, 125, 121) 27%, rgb(250, 252, 251) 49%, rgb(250, 252, 251) 66%, rgb(235, 255, 165) 70%, rgb(113, 125, 121) 75%, rgb(233, 235, 234) 92%);
+      --pro-inner-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0) 55%), #171918;
+      --pro-text: #fafcfb;
     }}
 
     *, *::before, *::after {{
@@ -171,22 +213,23 @@ def build_gallery() -> None:
 
     html {{
       scroll-behavior: smooth;
-      background-color: var(--color-0);
-      color: var(--color-1000);
+      background-color: var(--bg);
+      color: var(--text);
       font-family: var(--font-sans);
       -webkit-font-smoothing: antialiased;
     }}
 
     body {{
-      background-color: var(--color-0);
-      color: var(--color-1000);
+      background-color: var(--bg);
+      color: var(--text);
       min-height: 100vh;
       overflow-x: clip;
+      transition: background-color 0.25s ease, color 0.25s ease;
     }}
 
     ::selection {{
-      background: var(--color-secondary);
-      color: var(--color-0);
+      background: var(--accent-lime);
+      color: #101211;
     }}
 
     a {{
@@ -214,10 +257,11 @@ def build_gallery() -> None:
     .navbar {{
       position: relative;
       z-index: 9;
-      background-color: var(--color-0);
+      background-color: var(--bg);
       height: 72px;
       display: flex;
       align-items: center;
+      transition: background-color 0.25s ease;
     }}
 
     .navbar-inner {{
@@ -235,7 +279,7 @@ def build_gallery() -> None:
       font-weight: 600;
       font-size: 15px;
       letter-spacing: -0.02em;
-      color: var(--color-1000);
+      color: var(--text);
       transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
     }}
 
@@ -247,15 +291,14 @@ def build_gallery() -> None:
       width: 34px;
       height: 34px;
       border-radius: 10px;
-      background: var(--color-100);
-      border: 1px solid var(--hairline);
+      background: var(--pill-active-bg);
+      color: var(--pill-active-text);
       display: grid;
       place-items: center;
-      color: var(--color-secondary);
       font-family: var(--font-mono);
       font-size: 13px;
-      font-weight: 600;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      font-weight: 700;
+      box-shadow: 0 2px 6px rgba(16, 18, 17, 0.12);
     }}
 
     .nav-links {{
@@ -270,16 +313,16 @@ def build_gallery() -> None:
       border-radius: 1600px;
       font-size: 14px;
       font-weight: 500;
-      color: var(--color-700);
+      color: var(--text-muted);
       transition: color 0.2s ease, background-color 0.2s ease;
     }}
 
     .nav-link:hover {{
-      color: var(--color-1000);
+      color: var(--text);
     }}
 
     .nav-link.is-current {{
-      color: var(--color-1000);
+      color: var(--text);
     }}
 
     .nav-link.is-current::after {{
@@ -290,7 +333,7 @@ def build_gallery() -> None:
       width: 3px;
       height: 3px;
       border-radius: 50%;
-      background: var(--color-1000);
+      background: var(--text);
       transform: translateX(-50%);
     }}
 
@@ -308,7 +351,7 @@ def build_gallery() -> None:
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      color: var(--color-700);
+      color: var(--text-muted);
       transition: color 0.2s ease, transform 0.15s var(--ease-out-expo);
     }}
 
@@ -317,7 +360,7 @@ def build_gallery() -> None:
       position: absolute;
       inset: 0;
       border-radius: 1600px;
-      background: var(--color-100);
+      background: var(--surface-muted);
       opacity: 0;
       transform: scale(0.88);
       transition: opacity 0.2s ease, transform 0.2s var(--ease-out-expo);
@@ -325,7 +368,7 @@ def build_gallery() -> None:
     }}
 
     .icon-btn:hover {{
-      color: var(--color-1000);
+      color: var(--text);
     }}
 
     .icon-btn:hover::before {{
@@ -337,6 +380,9 @@ def build_gallery() -> None:
       position: relative;
       z-index: 1;
     }}
+
+    html[data-theme="light"] .icon-sun {{ display: none; }}
+    html[data-theme="dark"] .icon-moon {{ display: none; }}
 
     @keyframes proBezelSweep {{
       to {{ transform: translate(-50%, -50%) rotate(1turn); }}
@@ -353,16 +399,13 @@ def build_gallery() -> None:
       border-radius: 1600px;
       font-size: 14px;
       font-weight: 600;
-      color: var(--color-1000);
-      background: var(--color-100);
+      color: var(--pro-text);
+      background: var(--surface);
       overflow: hidden;
       z-index: 1;
       box-shadow:
-        0 0 0 1px rgba(0, 0, 0, 0.2),
-        0 1px 1px rgba(0, 0, 0, 0.3),
-        0 3px 5px rgba(0, 0, 0, 0.25),
-        0 8px 14px rgba(0, 0, 0, 0.2),
-        0 6px 22px -6px rgba(255, 165, 219, 0.28);
+        0 2px 6px rgba(16, 18, 17, 0.08),
+        0 6px 20px -6px rgba(255, 165, 219, 0.35);
       transition: transform 0.2s var(--ease-out-expo), box-shadow 0.3s var(--ease-out-expo);
     }}
 
@@ -376,13 +419,13 @@ def build_gallery() -> None:
       transform: translate(-50%, -50%) rotate(0deg);
       background: conic-gradient(
         from 200deg,
-        var(--color-500),
-        var(--color-1000) 8%,
-        var(--color-primary) 14%,
-        var(--color-700) 24%,
-        var(--color-secondary) 52%,
-        var(--color-500) 76%,
-        var(--color-500)
+        #8f9e99,
+        #101211 8%,
+        #ffa5db 14%,
+        #8f9e99 24%,
+        #ebffa5 52%,
+        #63706b 76%,
+        #8f9e99
       );
       animation: proBezelSweep 16s linear infinite;
       z-index: -2;
@@ -393,26 +436,20 @@ def build_gallery() -> None:
       position: absolute;
       inset: 1.5px;
       border-radius: 1600px;
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0) 55%), var(--color-50);
+      background: var(--pro-inner-bg);
       z-index: -1;
     }}
 
     .pro-cta:hover {{
       transform: translateY(-1px);
-      box-shadow:
-        0 0 0 1px rgba(0, 0, 0, 0.2),
-        0 4px 12px rgba(0, 0, 0, 0.35),
-        0 6px 26px -4px rgba(255, 165, 219, 0.45);
-    }}
-
-    .pro-cta:active {{
-      transform: scale(0.98);
+      box-shadow: 0 6px 24px -4px rgba(255, 165, 219, 0.5);
     }}
 
     /* ── 02. Hero (#sec2-navbar) ───────────────────────────────────────────── */
     .hero {{
-      padding: 56px 0 44px;
-      background-color: var(--color-0);
+      padding: 52px 0 40px;
+      background-color: var(--bg);
+      transition: background-color 0.25s ease;
     }}
 
     .hero-title {{
@@ -420,22 +457,12 @@ def build_gallery() -> None:
       font-weight: 500;
       line-height: 1.08;
       letter-spacing: -1.32px;
-      color: var(--color-1000);
+      color: var(--text);
       max-width: 820px;
     }}
 
     .gradient-text {{
-      background: linear-gradient(
-        127deg,
-        rgb(233, 235, 234) 16%,
-        rgb(255, 165, 219) 21%,
-        rgb(113, 125, 121) 27%,
-        rgb(250, 252, 251) 49%,
-        rgb(250, 252, 251) 66%,
-        rgb(235, 255, 165) 70%,
-        rgb(113, 125, 121) 75%,
-        rgb(233, 235, 234) 92%
-      );
+      background: var(--hero-gradient);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
@@ -446,8 +473,8 @@ def build_gallery() -> None:
       font-weight: 500;
       line-height: 1.08;
       letter-spacing: -1.32px;
-      color: var(--color-800);
-      opacity: 0.66;
+      color: var(--text-secondary);
+      opacity: 0.72;
       max-width: 820px;
     }}
 
@@ -464,22 +491,19 @@ def build_gallery() -> None:
       align-items: center;
       justify-content: center;
       gap: 8px;
-      height: 52px;
+      height: 50px;
       padding: 12px 24px;
       border-radius: 1600px;
       font-size: 14px;
       font-weight: 600;
-      color: var(--color-0);
-      background: linear-gradient(rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0.04)), var(--color-800);
-      box-shadow:
-        0 8px 8px rgba(0, 0, 0, 0.1),
-        inset 0 0 0 1.5px rgba(255, 255, 255, 0.5),
-        0 0 1px rgba(0, 0, 0, 0.1);
-      transition: transform 0.2s var(--ease-out-expo), background-color 0.3s var(--ease-out-expo);
+      color: var(--btn-primary-text);
+      background: var(--btn-primary-bg);
+      box-shadow: 0 8px 16px -6px rgba(16, 18, 17, 0.25);
+      transition: transform 0.2s var(--ease-out-expo), background-color 0.25s ease;
     }}
 
     .btn-hero-primary:hover {{
-      background-color: var(--color-1000);
+      background: var(--btn-primary-bg-hover);
       transform: translateY(-1px);
     }}
 
@@ -488,81 +512,60 @@ def build_gallery() -> None:
       align-items: center;
       justify-content: center;
       gap: 8px;
-      height: 52px;
+      height: 50px;
       padding: 12px 24px;
       border-radius: 1600px;
       font-size: 14px;
       font-weight: 600;
-      color: var(--color-1000);
-      background: linear-gradient(315deg, rgba(0, 0, 0, 0), rgba(255, 255, 255, 0.04)), var(--color-100);
-      box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.03),
-        inset 0 0 0 1px rgba(255, 255, 255, 0.03),
-        0 0 0 1px rgba(0, 0, 0, 0.1);
-      transition: transform 0.2s var(--ease-out-expo), background-color 0.3s var(--ease-out-expo);
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--hairline-strong);
+      transition: transform 0.2s var(--ease-out-expo), background-color 0.25s ease;
     }}
 
     .btn-hero-secondary:hover {{
-      background-color: var(--color-200);
+      background: var(--surface-muted);
       transform: translateY(-1px);
     }}
 
     .hero-proof {{
       margin-top: 14px;
       font-size: 14px;
-      color: var(--color-700);
+      color: var(--text-muted);
       line-height: 1.45;
     }}
 
     /* ── 03. Sticky Filters & Gallery (#sec3) ──────────────────────────────── */
     .gallery-section {{
-      background-color: var(--color-0);
+      background-color: var(--bg);
       padding-bottom: 64px;
+      transition: background-color 0.25s ease;
     }}
 
     .filters-bar {{
       position: sticky;
       top: 0;
       z-index: 10;
-      background-color: rgba(16, 18, 17, 0.94);
+      background-color: var(--bg-sticky);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
-      padding: 12px 0;
-      margin-bottom: 20px;
+      padding: 14px 0;
+      margin-bottom: 24px;
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-    }}
-
-    .filter-scroll {{
-      position: relative;
-      flex: 1 1 auto;
-      min-width: 0;
-      overflow-x: auto;
-      overflow-y: hidden;
-      -webkit-overflow-scrolling: touch;
-      scrollbar-width: none;
-      -webkit-mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 36px), transparent 100%);
-      mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 36px), transparent 100%);
-    }}
-
-    .filter-scroll::-webkit-scrollbar {{
-      display: none;
+      border-bottom: 1px solid var(--hairline);
     }}
 
     .filter-list {{
       list-style: none;
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       gap: 6px;
-      width: max-content;
-      padding: 2px 36px 2px 0;
-    }}
-
-    .filter-list li {{
-      flex: 0 0 auto;
+      flex: 1 1 560px;
     }}
 
     .filter-pill {{
@@ -573,29 +576,24 @@ def build_gallery() -> None:
       padding: 7px 14px;
       border-radius: 1600px;
       white-space: nowrap;
-      font-size: 14px;
-      font-weight: 400;
-      color: var(--color-1000);
-      background: var(--color-100);
-      box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.03),
-        inset 0 0 0 1px rgba(255, 255, 255, 0.03),
-        0 0 0 1px rgba(0, 0, 0, 0.1);
-      transition: background-color 0.25s ease, color 0.25s ease, transform 0.2s ease;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      background: var(--surface-muted);
+      border: 1px solid var(--hairline);
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
     }}
 
     .filter-pill:hover {{
-      background: var(--color-200);
+      background: var(--surface-muted-hover);
+      color: var(--text);
     }}
 
     .filter-pill.is-active {{
-      background: linear-gradient(rgba(255, 255, 255, 0.35), rgba(0, 0, 0, 0)), var(--color-1000);
-      color: var(--color-0);
-      font-weight: 500;
-      box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.5),
-        0 0 0 1px rgba(0, 0, 0, 0.1),
-        0 2px 2px rgba(0, 0, 0, 0.1);
+      background: var(--pill-active-bg);
+      color: var(--pill-active-text);
+      border-color: transparent;
+      box-shadow: 0 2px 6px rgba(16, 18, 17, 0.14);
     }}
 
     .filter-count {{
@@ -607,7 +605,7 @@ def build_gallery() -> None:
       display: flex;
       align-items: center;
       gap: 8px;
-      flex-shrink: 0;
+      flex: 0 0 auto;
     }}
 
     .search-box {{
@@ -621,23 +619,22 @@ def build_gallery() -> None:
       height: 34px;
       padding: 6px 52px 6px 14px;
       border-radius: 1600px;
-      border: 1px solid rgba(255, 255, 255, 0.06);
-      background: var(--color-100);
-      color: var(--color-1000);
+      border: 1px solid var(--hairline-strong);
+      background: var(--surface);
+      color: var(--text);
       font-family: inherit;
       font-size: 13px;
       outline: none;
-      transition: width 0.25s var(--ease-out-expo), border-color 0.2s ease, background-color 0.2s ease;
+      transition: width 0.25s var(--ease-out-expo), border-color 0.2s ease;
     }}
 
     .search-input::placeholder {{
-      color: var(--color-600);
+      color: var(--text-subtle);
     }}
 
     .search-input:focus {{
-      width: 250px;
-      border-color: var(--color-500);
-      background: var(--color-150);
+      width: 245px;
+      border-color: var(--text-muted);
     }}
 
     .search-kbd {{
@@ -646,8 +643,8 @@ def build_gallery() -> None:
       pointer-events: none;
       font-family: var(--font-mono);
       font-size: 11px;
-      color: var(--color-600);
-      background: var(--color-200);
+      color: var(--text-muted);
+      background: var(--surface-muted);
       padding: 2px 6px;
       border-radius: 5px;
     }}
@@ -656,9 +653,9 @@ def build_gallery() -> None:
       height: 34px;
       padding: 0 12px;
       border-radius: 1600px;
-      border: 1px solid rgba(255, 255, 255, 0.06);
-      background: var(--color-100);
-      color: var(--color-800);
+      border: 1px solid var(--hairline-strong);
+      background: var(--surface);
+      color: var(--text-secondary);
       font-family: inherit;
       font-size: 13px;
       font-weight: 500;
@@ -667,8 +664,8 @@ def build_gallery() -> None:
     }}
 
     .sort-select:hover {{
-      background: var(--color-200);
-      color: var(--color-1000);
+      background: var(--surface-hover);
+      color: var(--text);
     }}
 
     .websites-grid {{
@@ -686,23 +683,25 @@ def build_gallery() -> None:
       display: flex;
       flex-direction: column;
       height: 100%;
-      background: var(--color-50);
-      border: 1px solid rgba(255, 255, 255, 0.05);
-      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: 14px;
       overflow: hidden;
-      transition: transform 0.25s var(--ease-out-expo), border-color 0.25s ease, background-color 0.25s ease;
+      box-shadow: var(--card-shadow);
+      transition: transform 0.25s var(--ease-out-expo), border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
     }}
 
     .website-card:hover {{
-      transform: translateY(-2px);
-      background: var(--color-100);
-      border-color: rgba(255, 255, 255, 0.12);
+      transform: translateY(-3px);
+      background: var(--surface-hover);
+      border-color: var(--hairline-strong);
+      box-shadow: var(--card-shadow-hover);
     }}
 
     .card-preview {{
       display: block;
-      background: var(--color-0);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      background: var(--surface-muted);
+      border-bottom: 1px solid var(--hairline);
     }}
 
     .preview-chrome {{
@@ -710,8 +709,8 @@ def build_gallery() -> None:
       align-items: center;
       justify-content: space-between;
       padding: 9px 14px;
-      background: rgba(255, 255, 255, 0.02);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+      background: var(--surface);
+      border-bottom: 1px solid var(--hairline);
     }}
 
     .chrome-dots {{
@@ -723,14 +722,14 @@ def build_gallery() -> None:
       width: 7px;
       height: 7px;
       border-radius: 50%;
-      background: var(--color-300);
+      background: var(--hairline-strong);
       display: block;
     }}
 
     .chrome-url {{
       font-family: var(--font-mono);
       font-size: 11px;
-      color: var(--color-600);
+      color: var(--text-subtle);
     }}
 
     .preview-stage {{
@@ -740,19 +739,20 @@ def build_gallery() -> None:
       display: grid;
       place-items: center;
       overflow: hidden;
-      background:
-        radial-gradient(circle at 80% 20%, color-mix(in srgb, var(--card-accent) 16%, transparent), transparent 55%),
-        var(--color-50);
+      background: var(--surface-muted);
     }}
 
     .preview-monogram {{
       position: relative;
       z-index: 0;
       font-size: 32px;
-      font-weight: 600;
+      font-weight: 700;
       letter-spacing: -0.04em;
-      color: var(--card-accent);
-      opacity: 0.85;
+      color: var(--card-accent-light);
+    }}
+
+    html[data-theme="dark"] .preview-monogram {{
+      color: var(--card-accent-dark);
     }}
 
     .preview-img {{
@@ -770,7 +770,7 @@ def build_gallery() -> None:
       position: absolute;
       inset: 0;
       z-index: 2;
-      background: linear-gradient(180deg, rgba(16, 18, 17, 0) 55%, rgba(16, 18, 17, 0.55) 100%);
+      background: linear-gradient(180deg, rgba(16, 18, 17, 0) 55%, rgba(16, 18, 17, 0.5) 100%);
       opacity: 0;
       transition: opacity 0.25s ease;
       pointer-events: none;
@@ -785,9 +785,9 @@ def build_gallery() -> None:
       border-radius: 1600px;
       font-size: 12px;
       font-weight: 600;
-      background: var(--color-1000);
-      color: var(--color-0);
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+      background: #fafcfb;
+      color: #101211;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
       opacity: 0;
       transform: translateY(6px);
       transition: opacity 0.2s ease, transform 0.25s var(--ease-out-expo);
@@ -826,28 +826,28 @@ def build_gallery() -> None:
       font-weight: 500;
       padding: 3px 10px;
       border-radius: 1600px;
-      background: var(--color-200);
-      color: var(--color-900);
+      background: var(--surface-muted);
+      color: var(--text-secondary);
     }}
 
     .slug-label {{
       font-family: var(--font-mono);
       font-size: 12px;
-      color: var(--color-600);
+      color: var(--text-subtle);
     }}
 
     .card-title {{
       font-size: 18px;
       font-weight: 600;
       letter-spacing: -0.02em;
-      color: var(--color-1000);
+      color: var(--text);
       margin-bottom: 6px;
     }}
 
     .card-tagline {{
       font-size: 14px;
       line-height: 1.5;
-      color: var(--color-700);
+      color: var(--text-muted);
       margin-bottom: 16px;
       flex: 1;
     }}
@@ -864,8 +864,8 @@ def build_gallery() -> None:
       font-weight: 500;
       padding: 3px 8px;
       border-radius: 6px;
-      background: var(--fill-subtle);
-      color: var(--color-800);
+      background: var(--surface-muted);
+      color: var(--text-secondary);
     }}
 
     .card-actions {{
@@ -891,35 +891,36 @@ def build_gallery() -> None:
     }}
 
     .btn-card.primary {{
-      background: linear-gradient(rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0.04)), var(--color-800);
-      color: var(--color-0);
+      background: var(--btn-primary-bg);
+      color: var(--btn-primary-text);
     }}
 
     .btn-card.primary:hover {{
-      background-color: var(--color-1000);
+      background: var(--btn-primary-bg-hover);
     }}
 
     .btn-card.secondary {{
-      background: var(--color-200);
-      color: var(--color-1000);
+      background: var(--surface-muted);
+      color: var(--text);
     }}
 
     .btn-card.secondary:hover {{
-      background: var(--color-300);
+      background: var(--surface-muted-hover);
     }}
 
     .empty-state {{
       display: none;
       text-align: center;
       padding: 56px 20px;
-      color: var(--color-700);
+      color: var(--text-muted);
       font-size: 15px;
     }}
 
     /* ── 04. Top Collections (#sec4-top-collections) ───────────────────────── */
     .collections-section {{
       padding: 72px 0;
-      background-color: var(--color-0);
+      background-color: var(--bg);
+      transition: background-color 0.25s ease;
     }}
 
     .section-head {{
@@ -935,18 +936,18 @@ def build_gallery() -> None:
       font-weight: 500;
       line-height: 1.12;
       letter-spacing: -0.84px;
-      color: var(--color-1000);
+      color: var(--text);
     }}
 
     .section-link {{
       font-size: 16px;
       font-weight: 500;
-      color: var(--color-800);
+      color: var(--text-secondary);
       transition: color 0.2s ease;
     }}
 
     .section-link:hover {{
-      color: var(--color-1000);
+      color: var(--text);
     }}
 
     .collections-grid {{
@@ -960,16 +961,18 @@ def build_gallery() -> None:
       flex-direction: column;
       gap: 14px;
       padding: 20px;
-      background: var(--color-50);
-      border-radius: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.04);
+      background: var(--surface);
+      border-radius: 14px;
+      border: 1px solid var(--hairline);
+      box-shadow: var(--card-shadow);
       text-align: left;
-      transition: background-color 0.2s ease, transform 0.2s var(--ease-out-expo);
+      transition: background-color 0.2s ease, transform 0.2s var(--ease-out-expo), box-shadow 0.2s ease;
     }}
 
     .collection-card:hover {{
-      background: var(--color-100);
+      background: var(--surface-hover);
       transform: translateY(-2px);
+      box-shadow: var(--card-shadow-hover);
     }}
 
     .collection-tiles {{
@@ -983,13 +986,17 @@ def build_gallery() -> None:
       aspect-ratio: 1 / 1;
       border-radius: 6px;
       overflow: hidden;
-      background: var(--color-100);
+      background: var(--surface-muted);
       display: grid;
       place-items: center;
       font-weight: 600;
       font-size: 18px;
-      color: var(--tile-accent, var(--color-800));
-      border: 1px solid rgba(255, 255, 255, 0.05);
+      color: var(--tile-accent-light, var(--text-secondary));
+      border: 1px solid var(--hairline);
+    }}
+
+    html[data-theme="dark"] .collection-tile {{
+      color: var(--tile-accent-dark, var(--text-secondary));
     }}
 
     .collection-tile img {{
@@ -1003,7 +1010,7 @@ def build_gallery() -> None:
     }}
 
     .collection-tile.is-empty {{
-      color: var(--color-500);
+      color: var(--text-subtle);
     }}
 
     .collection-footer {{
@@ -1018,22 +1025,23 @@ def build_gallery() -> None:
       align-items: center;
       padding: 4px 12px;
       border-radius: 1600px;
-      background: var(--color-200);
-      color: var(--color-1000);
-      font-size: 14px;
+      background: var(--surface-muted);
+      color: var(--text);
+      font-size: 13.5px;
       font-weight: 500;
     }}
 
     .collection-count {{
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 500;
-      color: var(--color-700);
+      color: var(--text-muted);
     }}
 
     /* ── 05. FAQ (#sec6-frequently-asked-questio) ──────────────────────────── */
     .faq-section {{
       padding: 72px 0 96px;
-      background-color: var(--color-0);
+      background-color: var(--bg);
+      transition: background-color 0.25s ease;
     }}
 
     .faq-grid {{
@@ -1053,7 +1061,7 @@ def build_gallery() -> None:
       font-weight: 500;
       line-height: 1.08;
       letter-spacing: -1.32px;
-      color: var(--color-1000);
+      color: var(--text);
     }}
 
     .faq-list {{
@@ -1063,7 +1071,8 @@ def build_gallery() -> None:
     }}
 
     .faq-item {{
-      background: var(--color-50);
+      background: var(--surface);
+      border: 1px solid var(--hairline);
       border-radius: 16px;
       overflow: hidden;
     }}
@@ -1076,23 +1085,23 @@ def build_gallery() -> None:
       gap: 16px;
       padding: 20px 24px;
       text-align: left;
-      font-size: 20px;
+      font-size: 19px;
       font-weight: 500;
       line-height: 1.3;
-      color: var(--color-1000);
+      color: var(--text);
     }}
 
     .faq-icon {{
       width: 24px;
       height: 24px;
       flex-shrink: 0;
-      color: var(--color-700);
+      color: var(--text-muted);
       transition: transform 0.25s var(--ease-out-expo), color 0.2s ease;
     }}
 
     .faq-item.is-open .faq-icon {{
       transform: rotate(45deg);
-      color: var(--color-1000);
+      color: var(--text);
     }}
 
     .faq-answer {{
@@ -1100,7 +1109,7 @@ def build_gallery() -> None:
       padding: 0 24px 20px;
       font-size: 15px;
       line-height: 1.6;
-      color: var(--color-700);
+      color: var(--text-muted);
     }}
 
     .faq-item.is-open .faq-answer {{
@@ -1109,9 +1118,10 @@ def build_gallery() -> None:
 
     /* ── 06. Footer (#sec7-footer) ─────────────────────────────────────────── */
     .site-footer {{
-      background-color: var(--color-0);
-      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      background-color: var(--bg);
+      border-top: 1px solid var(--hairline);
       padding: 64px 0 72px;
+      transition: background-color 0.25s ease;
     }}
 
     .footer-grid {{
@@ -1125,7 +1135,7 @@ def build_gallery() -> None:
       font-size: 20px;
       font-weight: 600;
       letter-spacing: -0.6px;
-      color: var(--color-1000);
+      color: var(--text);
       margin-bottom: 16px;
     }}
 
@@ -1138,12 +1148,12 @@ def build_gallery() -> None:
     .footer-link {{
       padding: 8px 0;
       font-size: 15px;
-      color: var(--color-800);
+      color: var(--text-secondary);
       transition: color 0.2s ease;
     }}
 
     .footer-link:hover {{
-      color: var(--color-1000);
+      color: var(--text);
     }}
 
     .footer-bottom {{
@@ -1153,9 +1163,9 @@ def build_gallery() -> None:
       justify-content: space-between;
       gap: 12px;
       padding-top: 24px;
-      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      border-top: 1px solid var(--hairline);
       font-size: 13px;
-      color: var(--color-600);
+      color: var(--text-muted);
     }}
 
     /* ── Responsive Overrides ──────────────────────────────────────────────── */
@@ -1164,12 +1174,8 @@ def build_gallery() -> None:
       .collections-grid {{
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }}
-      .filters-bar {{
-        flex-direction: column;
-        align-items: stretch;
-        gap: 10px;
-      }}
       .filters-trailing {{
+        width: 100%;
         justify-content: space-between;
       }}
       .search-box {{
@@ -1235,6 +1241,15 @@ def build_gallery() -> None:
         <a class="nav-link" href="https://github.com/{repo}/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">Submit</a>
       </nav>
       <div class="nav-actions">
+        <button class="icon-btn" id="theme-toggle" type="button" title="Toggle light/dark theme" aria-label="Toggle theme">
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
         <button class="icon-btn" id="focus-search-btn" type="button" title="Search (Ctrl+K)" aria-label="Search websites">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M21 21L16.65 16.65M19 11C19 15.4183 15.4183 19 11 19C6.58172 19 3 15.4183 3 11C3 6.58172 6.58172 3 11 3C15.4183 3 19 6.58172 19 11Z"></path>
@@ -1262,11 +1277,9 @@ def build_gallery() -> None:
   <section class="gallery-section" id="gallery">
     <div class="container">
       <nav class="filters-bar" aria-label="Filter websites">
-        <div class="filter-scroll">
-          <ul class="filter-list">
-            {"".join(filter_buttons)}
-          </ul>
-        </div>
+        <ul class="filter-list">
+          {"".join(filter_buttons)}
+        </ul>
         <div class="filters-trailing">
           <div class="search-box">
             <input id="search" class="search-input" type="search" placeholder="Search sites, stack..." aria-label="Search websites" />
@@ -1364,13 +1377,20 @@ def build_gallery() -> None:
         </div>
       </div>
       <div class="footer-bottom">
-        <span>Maintained in <a href="https://github.com/{repo}" target="_blank" rel="noopener" style="color:var(--color-900);">{repo}</a></span>
+        <span>Maintained in <a href="https://github.com/{repo}" target="_blank" rel="noopener" style="color:var(--text);">{repo}</a></span>
         <span>{len(sites)} curated AI-generated websites</span>
       </div>
     </div>
   </footer>
 
   <script>
+    const themeToggle = document.getElementById('theme-toggle');
+    themeToggle.addEventListener('click', () => {{
+      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      try {{ localStorage.setItem('a1-theme', next); }} catch (e) {{}}
+    }});
+
     const searchInput = document.getElementById('search');
     const focusSearchBtn = document.getElementById('focus-search-btn');
     const sortSelect = document.getElementById('sort-select');
@@ -1382,13 +1402,7 @@ def build_gallery() -> None:
 
     function setActiveCategory(cat) {{
       activeCat = cat;
-      pills.forEach(p => {{
-        const active = p.dataset.cat === cat;
-        p.classList.toggle('is-active', active);
-        if (active) {{
-          p.scrollIntoView({{ behavior: 'smooth', block: 'nearest', inline: 'center' }});
-        }}
-      }});
+      pills.forEach(p => p.classList.toggle('is-active', p.dataset.cat === cat));
       filterCards();
     }}
 
