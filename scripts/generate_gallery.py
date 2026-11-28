@@ -8,7 +8,7 @@ ROOT = Path(__file__).resolve().parent.parent
 MANIFEST_PATH = ROOT / "sites.json"
 OUT_DIR = ROOT / "_site"
 
-# Deterministic accent pairs (lime, blush, sky, mint) for card preview thumbnails
+# Deterministic accent pairs used as fallback before/if a screenshot loads
 PREVIEW_ACCENTS = [
     ("#EBFFA5", "#171918"),
     ("#FFA5DB", "#171918"),
@@ -68,8 +68,9 @@ def build_gallery() -> None:
                 <span class="chrome-url">/{slug}/</span>
               </div>
               <div class="preview-stage" style="--card-accent: {accent};">
-                <div class="preview-glow"></div>
-                <span class="preview-monogram">{initials}</span>
+                <span class="preview-monogram" aria-hidden="true">{initials}</span>
+                <img class="preview-img" src="./previews/{slug}.jpg" alt="{name} live preview" loading="lazy" onerror="this.style.display='none'" />
+                <div class="preview-scrim"></div>
                 <span class="preview-cta">Live Demo ↗</span>
               </div>
             </a>
@@ -98,10 +99,15 @@ def build_gallery() -> None:
         for t_idx in range(3):
             if t_idx < len(cat_sites):
                 s = cat_sites[t_idx]
+                s_slug = html.escape(s["slug"])
+                s_name = html.escape(s["name"])
                 t_accent, _ = PREVIEW_ACCENTS[(c_idx + t_idx) % len(PREVIEW_ACCENTS)]
                 t_init = html.escape("".join(w[0] for w in s["name"].split()[:2]).upper())
                 tiles.append(
-                    f'<div class="collection-tile" style="--tile-accent:{t_accent};"><span>{t_init}</span></div>'
+                    f'<div class="collection-tile" style="--tile-accent:{t_accent};">'
+                    f'<span>{t_init}</span>'
+                    f'<img src="./previews/{s_slug}.jpg" alt="{s_name}" loading="lazy" onerror="this.style.display=\'none\'" />'
+                    f'</div>'
                 )
             else:
                 tiles.append('<div class="collection-tile is-empty"><span>+</span></div>')
@@ -155,7 +161,6 @@ def build_gallery() -> None:
       --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
       --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
-      --ease-spring: cubic-bezier(0.34, 1.3, 0.64, 1);
     }}
 
     *, *::before, *::after {{
@@ -176,7 +181,7 @@ def build_gallery() -> None:
       background-color: var(--color-0);
       color: var(--color-1000);
       min-height: 100vh;
-      overflow-x: hidden;
+      overflow-x: clip;
     }}
 
     ::selection {{
@@ -333,7 +338,6 @@ def build_gallery() -> None:
       z-index: 1;
     }}
 
-    /* Animated conic-gradient bezel CTA (#sec1-a-25) */
     @keyframes proBezelSweep {{
       to {{ transform: translate(-50%, -50%) rotate(1turn); }}
     }}
@@ -520,24 +524,28 @@ def build_gallery() -> None:
       position: sticky;
       top: 0;
       z-index: 10;
-      background-color: rgba(16, 18, 17, 0.92);
+      background-color: rgba(16, 18, 17, 0.94);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       padding: 12px 0;
-      margin-bottom: 16px;
+      margin-bottom: 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
     }}
 
     .filter-scroll {{
       position: relative;
-      flex: 1;
+      flex: 1 1 auto;
       min-width: 0;
       overflow-x: auto;
+      overflow-y: hidden;
+      -webkit-overflow-scrolling: touch;
       scrollbar-width: none;
+      -webkit-mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 36px), transparent 100%);
+      mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 36px), transparent 100%);
     }}
 
     .filter-scroll::-webkit-scrollbar {{
@@ -549,7 +557,12 @@ def build_gallery() -> None:
       display: flex;
       align-items: center;
       gap: 6px;
-      padding-right: 24px;
+      width: max-content;
+      padding: 2px 36px 2px 0;
+    }}
+
+    .filter-list li {{
+      flex: 0 0 auto;
     }}
 
     .filter-pill {{
@@ -604,7 +617,7 @@ def build_gallery() -> None:
     }}
 
     .search-input {{
-      width: 220px;
+      width: 210px;
       height: 34px;
       padding: 6px 52px 6px 14px;
       border-radius: 1600px;
@@ -622,7 +635,7 @@ def build_gallery() -> None:
     }}
 
     .search-input:focus {{
-      width: 260px;
+      width: 250px;
       border-color: var(--color-500);
       background: var(--color-150);
     }}
@@ -696,7 +709,7 @@ def build_gallery() -> None:
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 10px 14px;
+      padding: 9px 14px;
       background: rgba(255, 255, 255, 0.02);
       border-bottom: 1px solid rgba(255, 255, 255, 0.04);
     }}
@@ -722,41 +735,70 @@ def build_gallery() -> None:
 
     .preview-stage {{
       position: relative;
-      height: 156px;
+      aspect-ratio: 16 / 10;
+      width: 100%;
       display: grid;
       place-items: center;
       overflow: hidden;
       background:
         radial-gradient(circle at 80% 20%, color-mix(in srgb, var(--card-accent) 16%, transparent), transparent 55%),
-        linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(0, 0, 0, 0.25));
+        var(--color-50);
     }}
 
     .preview-monogram {{
+      position: relative;
+      z-index: 0;
       font-size: 32px;
       font-weight: 600;
       letter-spacing: -0.04em;
       color: var(--card-accent);
-      opacity: 0.9;
-      transition: transform 0.3s var(--ease-out-expo), opacity 0.2s ease;
+      opacity: 0.85;
+    }}
+
+    .preview-img {{
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      z-index: 1;
+      transition: transform 0.4s var(--ease-out-expo);
+    }}
+
+    .preview-scrim {{
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      background: linear-gradient(180deg, rgba(16, 18, 17, 0) 55%, rgba(16, 18, 17, 0.55) 100%);
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      pointer-events: none;
     }}
 
     .preview-cta {{
       position: absolute;
       bottom: 12px;
       right: 12px;
+      z-index: 3;
       padding: 6px 12px;
       border-radius: 1600px;
       font-size: 12px;
       font-weight: 600;
       background: var(--color-1000);
       color: var(--color-0);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
       opacity: 0;
       transform: translateY(6px);
       transition: opacity 0.2s ease, transform 0.25s var(--ease-out-expo);
     }}
 
-    .website-card:hover .preview-monogram {{
-      transform: scale(1.06);
+    .website-card:hover .preview-img {{
+      transform: scale(1.03);
+    }}
+
+    .website-card:hover .preview-scrim {{
+      opacity: 1;
     }}
 
     .website-card:hover .preview-cta {{
@@ -937,15 +979,27 @@ def build_gallery() -> None:
     }}
 
     .collection-tile {{
+      position: relative;
       aspect-ratio: 1 / 1;
-      border-radius: 4px;
+      border-radius: 6px;
+      overflow: hidden;
       background: var(--color-100);
       display: grid;
       place-items: center;
       font-weight: 600;
       font-size: 18px;
       color: var(--tile-accent, var(--color-800));
-      border: 1px solid rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }}
+
+    .collection-tile img {{
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      z-index: 1;
     }}
 
     .collection-tile.is-empty {{
@@ -1104,11 +1158,26 @@ def build_gallery() -> None:
       color: var(--color-600);
     }}
 
-    /* ── Responsive Overrides (768px & 480px) ──────────────────────────────── */
+    /* ── Responsive Overrides ──────────────────────────────────────────────── */
     @media (max-width: 1023px) {{
       .websites-grid,
       .collections-grid {{
         grid-template-columns: repeat(2, minmax(0, 1fr));
+      }}
+      .filters-bar {{
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+      }}
+      .filters-trailing {{
+        justify-content: space-between;
+      }}
+      .search-box {{
+        flex: 1;
+      }}
+      .search-input,
+      .search-input:focus {{
+        width: 100%;
       }}
       .faq-grid {{
         grid-template-columns: 1fr;
@@ -1128,18 +1197,6 @@ def build_gallery() -> None:
       .faq-heading {{
         font-size: 36px;
         letter-spacing: -1px;
-      }}
-      .filters-bar {{
-        flex-direction: column;
-        align-items: stretch;
-      }}
-      .filters-trailing {{
-        justify-content: space-between;
-      }}
-      .search-input,
-      .search-input:focus {{
-        width: 100%;
-        flex: 1;
       }}
       .footer-grid {{
         grid-template-columns: 1fr;
@@ -1325,7 +1382,13 @@ def build_gallery() -> None:
 
     function setActiveCategory(cat) {{
       activeCat = cat;
-      pills.forEach(p => p.classList.toggle('is-active', p.dataset.cat === cat));
+      pills.forEach(p => {{
+        const active = p.dataset.cat === cat;
+        p.classList.toggle('is-active', active);
+        if (active) {{
+          p.scrollIntoView({{ behavior: 'smooth', block: 'nearest', inline: 'center' }});
+        }}
+      }});
       filterCards();
     }}
 
