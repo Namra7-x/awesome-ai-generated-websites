@@ -14,6 +14,45 @@ MANIFEST_PATH = ROOT / "sites.json"
 SITE_DIR = ROOT / "_site"
 PREVIEWS_DIR = SITE_DIR / "previews"
 
+WAIT_FOR_READY_JS = """
+async () => {
+  if (document.fonts && document.fonts.ready) {
+    await document.fonts.ready.catch(() => {});
+  }
+  const imgs = Array.from(document.images || []);
+  await Promise.race([
+    Promise.all(imgs.map(img => img.complete ? Promise.resolve() : new Promise(res => {
+      img.addEventListener('load', res, { once: true });
+      img.addEventListener('error', res, { once: true });
+    }))),
+    new Promise(res => setTimeout(res, 3000))
+  ]);
+}
+"""
+
+HAS_VISIBLE_LOADER_JS = """
+() => {
+  const vw = window.innerWidth;
+  const vh = window.innerHeight;
+  const candidates = document.querySelectorAll(
+    '[class*="loader" i], [class*="preloader" i], [class*="splash" i], [id*="loader" i], [id*="preloader" i], [id*="splash" i]'
+  );
+  for (const el of candidates) {
+    const style = window.getComputedStyle(el);
+    if (style.display === 'none' || style.visibility === 'hidden' || parseFloat(style.opacity) <= 0.05) {
+      continue;
+    }
+    if (style.position === 'fixed' || style.position === 'absolute') {
+      const rect = el.getBoundingClientRect();
+      if (rect.width >= vw * 0.7 && rect.height >= vh * 0.7) {
+        return true;
+      }
+    }
+  }
+  return false;
+}
+"""
+
 
 class SubpathHandler(http.server.SimpleHTTPRequestHandler):
     """Serve _site/ under both / and /<repo_name>/ so Vite base paths resolve locally."""
@@ -80,8 +119,18 @@ def main() -> None:
                         page.goto(url, wait_until="networkidle", timeout=20000)
                     except Exception:
                         page.goto(url, wait_until="load", timeout=20000)
-                    page.wait_for_timeout(1200)
-                    page.screenshot(path=str(out_file), type="jpeg", quality=86)
+
+                    page.evaluate(WAIT_FOR_READY_JS)
+                    # Give intro preloaders/splash screens time to finish
+                    page.wait_for_timeout(3200)
+                    for _ in range(12):
+                        if not page.evaluate(HAS_VISIBLE_LOADER_JS):
+                            break
+                        page.wait_for_timeout(500)
+                    # Extra settle time after loader fades out
+                    page.wait_for_timeout(700)
+
+                    page.screenshot(path=str(out_file), type="jpeg", quality=88)
                 except Exception as exc:
                     print(f"Warning: failed to capture {slug}: {exc}", flush=True)
 
