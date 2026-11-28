@@ -18,7 +18,7 @@ PREVIEW_ACCENTS = [
 
 
 def build_gallery() -> None:
-    """Read sites.json and render a light-first, theme-toggleable a1.gallery-inspired showcase."""
+    """Read sites.json and render a dark-first, theme-toggleable a1.gallery-inspired showcase."""
     data = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
     repo = data["repo"]
     sites = data["sites"]
@@ -128,7 +128,7 @@ def build_gallery() -> None:
     )
 
     page = f"""<!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -138,7 +138,7 @@ def build_gallery() -> None:
     (function() {{
       try {{
         var saved = localStorage.getItem('a1-theme');
-        if (saved === 'dark' || saved === 'light') {{
+        if (saved === 'light' || saved === 'dark') {{
           document.documentElement.setAttribute('data-theme', saved);
         }}
       }} catch (e) {{}}
@@ -149,40 +149,9 @@ def build_gallery() -> None:
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <style>
     :root,
-    html[data-theme="light"] {{
-      --bg: #fafcfb;
-      --bg-sticky: rgba(250, 252, 251, 0.92);
-      --surface: #ffffff;
-      --surface-hover: #f3f5f4;
-      --surface-muted: #eef1f0;
-      --surface-muted-hover: #e3e7e5;
-      --text: #101211;
-      --text-secondary: #444947;
-      --text-muted: #63706b;
-      --text-subtle: #74817d;
-      --hairline: rgba(16, 18, 17, 0.08);
-      --hairline-strong: rgba(16, 18, 17, 0.14);
-      --card-shadow: 0 1px 2px rgba(16, 18, 17, 0.04), 0 8px 24px -12px rgba(16, 18, 17, 0.08);
-      --card-shadow-hover: 0 4px 12px rgba(16, 18, 17, 0.06), 0 16px 32px -12px rgba(16, 18, 17, 0.12);
-      --pill-active-bg: #101211;
-      --pill-active-text: #fafcfb;
-      --btn-primary-bg: #101211;
-      --btn-primary-bg-hover: #242625;
-      --btn-primary-text: #fafcfb;
-      --hero-gradient: linear-gradient(127deg, #101211 10%, #c93b8c 30%, #101211 54%, #5e7f00 76%, #101211 94%);
-      --pro-inner-bg: #ffffff;
-      --pro-text: #101211;
-      --accent-lime: #ebffa5;
-      --accent-pink: #ffa5db;
-      --page-gutter: 5vw;
-      --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
-    }}
-
     html[data-theme="dark"] {{
       --bg: #101211;
-      --bg-sticky: rgba(16, 18, 17, 0.92);
+      --bg-sticky: rgba(16, 18, 17, 0.94);
       --surface: #171918;
       --surface-hover: #1d1f1e;
       --surface-muted: #242625;
@@ -203,6 +172,37 @@ def build_gallery() -> None:
       --hero-gradient: linear-gradient(127deg, rgb(233, 235, 234) 16%, rgb(255, 165, 219) 21%, rgb(113, 125, 121) 27%, rgb(250, 252, 251) 49%, rgb(250, 252, 251) 66%, rgb(235, 255, 165) 70%, rgb(113, 125, 121) 75%, rgb(233, 235, 234) 92%);
       --pro-inner-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0) 55%), #171918;
       --pro-text: #fafcfb;
+      --accent-lime: #ebffa5;
+      --accent-pink: #ffa5db;
+      --page-gutter: 5vw;
+      --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+    }}
+
+    html[data-theme="light"] {{
+      --bg: #fafcfb;
+      --bg-sticky: rgba(250, 252, 251, 0.94);
+      --surface: #ffffff;
+      --surface-hover: #f3f5f4;
+      --surface-muted: #eef1f0;
+      --surface-muted-hover: #e3e7e5;
+      --text: #101211;
+      --text-secondary: #444947;
+      --text-muted: #63706b;
+      --text-subtle: #74817d;
+      --hairline: rgba(16, 18, 17, 0.08);
+      --hairline-strong: rgba(16, 18, 17, 0.14);
+      --card-shadow: 0 1px 2px rgba(16, 18, 17, 0.04), 0 8px 24px -12px rgba(16, 18, 17, 0.08);
+      --card-shadow-hover: 0 4px 12px rgba(16, 18, 17, 0.06), 0 16px 32px -12px rgba(16, 18, 17, 0.12);
+      --pill-active-bg: #101211;
+      --pill-active-text: #fafcfb;
+      --btn-primary-bg: #101211;
+      --btn-primary-bg-hover: #242625;
+      --btn-primary-text: #fafcfb;
+      --hero-gradient: linear-gradient(127deg, #101211 10%, #c93b8c 30%, #101211 54%, #5e7f00 76%, #101211 94%);
+      --pro-inner-bg: #ffffff;
+      --pro-text: #101211;
     }}
 
     *, *::before, *::after {{
@@ -268,7 +268,7 @@ def build_gallery() -> None:
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 12px;
       width: 100%;
     }}
 
@@ -280,6 +280,7 @@ def build_gallery() -> None:
       font-size: 15px;
       letter-spacing: -0.02em;
       color: var(--text);
+      flex-shrink: 0;
       transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
     }}
 
@@ -291,14 +292,18 @@ def build_gallery() -> None:
       width: 34px;
       height: 34px;
       border-radius: 10px;
-      background: var(--pill-active-bg);
-      color: var(--pill-active-text);
+      background: var(--surface-muted);
+      border: 1px solid var(--hairline-strong);
+      color: var(--text);
       display: grid;
       place-items: center;
       font-family: var(--font-mono);
       font-size: 13px;
       font-weight: 700;
-      box-shadow: 0 2px 6px rgba(16, 18, 17, 0.12);
+    }}
+
+    html[data-theme="dark"] .brand-mark {{
+      color: var(--accent-lime);
     }}
 
     .nav-links {{
@@ -314,7 +319,7 @@ def build_gallery() -> None:
       font-size: 14px;
       font-weight: 500;
       color: var(--text-muted);
-      transition: color 0.2s ease, background-color 0.2s ease;
+      transition: color 0.2s ease;
     }}
 
     .nav-link:hover {{
@@ -340,13 +345,14 @@ def build_gallery() -> None:
     .nav-actions {{
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
+      flex-shrink: 0;
     }}
 
     .icon-btn {{
       position: relative;
-      width: 40px;
-      height: 40px;
+      width: 38px;
+      height: 38px;
       border-radius: 1600px;
       display: inline-flex;
       align-items: center;
@@ -394,18 +400,19 @@ def build_gallery() -> None:
       align-items: center;
       justify-content: center;
       gap: 6px;
-      height: 40px;
-      padding: 8px 18px;
+      height: 38px;
+      padding: 8px 16px;
       border-radius: 1600px;
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 600;
       color: var(--pro-text);
       background: var(--surface);
       overflow: hidden;
       z-index: 1;
+      white-space: nowrap;
       box-shadow:
-        0 2px 6px rgba(16, 18, 17, 0.08),
-        0 6px 20px -6px rgba(255, 165, 219, 0.35);
+        0 2px 6px rgba(16, 18, 17, 0.12),
+        0 6px 20px -6px rgba(255, 165, 219, 0.32);
       transition: transform 0.2s var(--ease-out-expo), box-shadow 0.3s var(--ease-out-expo);
     }}
 
@@ -420,7 +427,7 @@ def build_gallery() -> None:
       background: conic-gradient(
         from 200deg,
         #8f9e99,
-        #101211 8%,
+        #fafcfb 8%,
         #ffa5db 14%,
         #8f9e99 24%,
         #ebffa5 52%,
@@ -442,7 +449,11 @@ def build_gallery() -> None:
 
     .pro-cta:hover {{
       transform: translateY(-1px);
-      box-shadow: 0 6px 24px -4px rgba(255, 165, 219, 0.5);
+      box-shadow: 0 6px 24px -4px rgba(255, 165, 219, 0.48);
+    }}
+
+    .star-label-short {{
+      display: none;
     }}
 
     /* ── 02. Hero (#sec2-navbar) ───────────────────────────────────────────── */
@@ -498,7 +509,7 @@ def build_gallery() -> None:
       font-weight: 600;
       color: var(--btn-primary-text);
       background: var(--btn-primary-bg);
-      box-shadow: 0 8px 16px -6px rgba(16, 18, 17, 0.25);
+      box-shadow: 0 8px 16px -6px rgba(0, 0, 0, 0.25);
       transition: transform 0.2s var(--ease-out-expo), background-color 0.25s ease;
     }}
 
@@ -535,7 +546,7 @@ def build_gallery() -> None:
       line-height: 1.45;
     }}
 
-    /* ── 03. Sticky Filters & Gallery (#sec3) ──────────────────────────────── */
+    /* ── 03. Sticky Horizontal Filters & Gallery (#sec3) ─────────────────────── */
     .gallery-section {{
       background-color: var(--bg);
       padding-bottom: 64px;
@@ -549,23 +560,80 @@ def build_gallery() -> None:
       background-color: var(--bg-sticky);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
-      padding: 14px 0;
+      padding: 12px 0;
       margin-bottom: 24px;
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
       border-bottom: 1px solid var(--hairline);
     }}
 
+    .filter-rail {{
+      position: relative;
+      flex: 1 1 0%;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }}
+
+    .filter-scroll {{
+      flex: 1 1 auto;
+      min-width: 0;
+      overflow-x: auto;
+      overflow-y: hidden;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      scroll-behavior: smooth;
+      cursor: grab;
+    }}
+
+    .filter-scroll:active {{
+      cursor: grabbing;
+    }}
+
+    .filter-scroll::-webkit-scrollbar {{
+      display: none;
+    }}
+
     .filter-list {{
       list-style: none;
       display: flex;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
       align-items: center;
       gap: 6px;
-      flex: 1 1 560px;
+      width: max-content;
+      padding: 2px 4px;
+    }}
+
+    .filter-list li {{
+      flex: 0 0 auto;
+    }}
+
+    .scroll-arrow {{
+      flex: 0 0 auto;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--surface-muted);
+      border: 1px solid var(--hairline-strong);
+      color: var(--text-secondary);
+      font-size: 16px;
+      line-height: 1;
+      transition: background-color 0.15s ease, color 0.15s ease, opacity 0.15s ease;
+    }}
+
+    .scroll-arrow:hover {{
+      background: var(--surface-muted-hover);
+      color: var(--text);
+    }}
+
+    .scroll-arrow.is-hidden {{
+      display: none;
     }}
 
     .filter-pill {{
@@ -593,7 +661,7 @@ def build_gallery() -> None:
       background: var(--pill-active-bg);
       color: var(--pill-active-text);
       border-color: transparent;
-      box-shadow: 0 2px 6px rgba(16, 18, 17, 0.14);
+      box-shadow: 0 2px 6px rgba(16, 18, 17, 0.16);
     }}
 
     .filter-count {{
@@ -615,7 +683,7 @@ def build_gallery() -> None:
     }}
 
     .search-input {{
-      width: 210px;
+      width: 200px;
       height: 34px;
       padding: 6px 52px 6px 14px;
       border-radius: 1600px;
@@ -633,7 +701,7 @@ def build_gallery() -> None:
     }}
 
     .search-input:focus {{
-      width: 245px;
+      width: 235px;
       border-color: var(--text-muted);
     }}
 
@@ -1174,6 +1242,11 @@ def build_gallery() -> None:
       .collections-grid {{
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }}
+      .filters-bar {{
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+      }}
       .filters-trailing {{
         width: 100%;
         justify-content: space-between;
@@ -1211,6 +1284,24 @@ def build_gallery() -> None:
     }}
 
     @media (max-width: 479px) {{
+      .brand-name {{
+        display: none;
+      }}
+      .star-label-full {{
+        display: none;
+      }}
+      .star-label-short {{
+        display: inline;
+      }}
+      .pro-cta {{
+        padding: 8px 14px;
+        height: 36px;
+        font-size: 13px;
+      }}
+      .icon-btn {{
+        width: 36px;
+        height: 36px;
+      }}
       .hero-title,
       .hero-subtitle,
       .faq-heading {{
@@ -1232,7 +1323,7 @@ def build_gallery() -> None:
     <div class="container navbar-inner">
       <a class="brand-link" href="#top">
         <span class="brand-mark">A1</span>
-        <span>AI Showcase</span>
+        <span class="brand-name">AI Showcase</span>
       </a>
       <nav class="nav-links" aria-label="Primary">
         <a class="nav-link is-current" href="#gallery">Websites</a>
@@ -1241,7 +1332,7 @@ def build_gallery() -> None:
         <a class="nav-link" href="https://github.com/{repo}/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">Submit</a>
       </nav>
       <div class="nav-actions">
-        <button class="icon-btn" id="theme-toggle" type="button" title="Toggle light/dark theme" aria-label="Toggle theme">
+        <button class="icon-btn" id="theme-toggle" type="button" title="Toggle dark/light theme" aria-label="Toggle theme">
           <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="4"></circle>
             <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
@@ -1256,7 +1347,8 @@ def build_gallery() -> None:
           </svg>
         </button>
         <a class="pro-cta" href="https://github.com/{repo}" target="_blank" rel="noopener">
-          <span>★ Star on GitHub</span>
+          <span class="star-label-full">★ Star on GitHub</span>
+          <span class="star-label-short">★ Star</span>
         </a>
       </div>
     </div>
@@ -1277,9 +1369,15 @@ def build_gallery() -> None:
   <section class="gallery-section" id="gallery">
     <div class="container">
       <nav class="filters-bar" aria-label="Filter websites">
-        <ul class="filter-list">
-          {"".join(filter_buttons)}
-        </ul>
+        <div class="filter-rail">
+          <button class="scroll-arrow is-hidden" id="scroll-left" type="button" aria-label="Scroll categories left">‹</button>
+          <div class="filter-scroll" id="filter-scroll">
+            <ul class="filter-list">
+              {"".join(filter_buttons)}
+            </ul>
+          </div>
+          <button class="scroll-arrow is-hidden" id="scroll-right" type="button" aria-label="Scroll categories right">›</button>
+        </div>
         <div class="filters-trailing">
           <div class="search-box">
             <input id="search" class="search-input" type="search" placeholder="Search sites, stack..." aria-label="Search websites" />
@@ -1391,6 +1489,32 @@ def build_gallery() -> None:
       try {{ localStorage.setItem('a1-theme', next); }} catch (e) {{}}
     }});
 
+    const filterScroll = document.getElementById('filter-scroll');
+    const scrollLeftBtn = document.getElementById('scroll-left');
+    const scrollRightBtn = document.getElementById('scroll-right');
+
+    function updateScrollArrows() {{
+      const maxScroll = filterScroll.scrollWidth - filterScroll.clientWidth;
+      scrollLeftBtn.classList.toggle('is-hidden', filterScroll.scrollLeft <= 2);
+      scrollRightBtn.classList.toggle('is-hidden', maxScroll <= 2 || filterScroll.scrollLeft >= maxScroll - 2);
+    }}
+
+    scrollLeftBtn.addEventListener('click', () => {{
+      filterScroll.scrollBy({{ left: -220, behavior: 'smooth' }});
+    }});
+    scrollRightBtn.addEventListener('click', () => {{
+      filterScroll.scrollBy({{ left: 220, behavior: 'smooth' }});
+    }});
+    filterScroll.addEventListener('scroll', updateScrollArrows);
+    window.addEventListener('resize', updateScrollArrows);
+    filterScroll.addEventListener('wheel', (e) => {{
+      if (filterScroll.scrollWidth > filterScroll.clientWidth && Math.abs(e.deltaY) > Math.abs(e.deltaX)) {{
+        e.preventDefault();
+        filterScroll.scrollLeft += e.deltaY;
+      }}
+    }}, {{ passive: false }});
+    updateScrollArrows();
+
     const searchInput = document.getElementById('search');
     const focusSearchBtn = document.getElementById('focus-search-btn');
     const sortSelect = document.getElementById('sort-select');
@@ -1402,7 +1526,13 @@ def build_gallery() -> None:
 
     function setActiveCategory(cat) {{
       activeCat = cat;
-      pills.forEach(p => p.classList.toggle('is-active', p.dataset.cat === cat));
+      pills.forEach(p => {{
+        const active = p.dataset.cat === cat;
+        p.classList.toggle('is-active', active);
+        if (active) {{
+          p.scrollIntoView({{ behavior: 'smooth', block: 'nearest', inline: 'center' }});
+        }}
+      }});
       filterCards();
     }}
 
