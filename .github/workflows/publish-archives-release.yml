@@ -1,0 +1,31 @@
+name: Publish Archives Release
+
+on:
+  push:
+    branches: ["main"]
+    paths:
+      - ".github/workflows/publish-archives-release.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish-release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Create or update archives release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view archives >/dev/null 2>&1; then
+            gh release upload archives archives/*.zip --clobber
+          else
+            gh release create archives archives/*.zip \
+              --title "Site Source Archives" \
+              --notes "Downloadable source archives (.zip) for all showcased AI-generated websites."
+          fi
+          gh release view archives
