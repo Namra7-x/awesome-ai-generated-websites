@@ -56,7 +56,11 @@ def build_gallery() -> None:
         search_blob = html.escape(
             f'{site["name"]} {site["tagline"]} {site["category"]} {" ".join(site.get("stack", []))}'.lower()
         )
-        raw_zip_url = f"https://github.com/{repo}/raw/main/{zip_path}"
+        raw_zip_url = (
+            zip_path
+            if site["zip"].startswith(("http://", "https://"))
+            else f"https://github.com/{repo}/raw/main/{zip_path}"
+        )
         initials = html.escape("".join(w[0] for w in site["name"].split()[:2]).upper() or "AI")
         cards.append(
             f"""

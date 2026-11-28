@@ -8,6 +8,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import urllib.request
 import zipfile
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -91,10 +92,27 @@ def rewrite_public_paths(project_dir: pathlib.Path, base_prefix: str) -> None:
             file_path.write_text(updated, encoding="utf-8")
 
 
+def resolve_zip_path(zip_ref: str, slug: str, build_root: pathlib.Path) -> pathlib.Path:
+    """Return a local Path to the archive, downloading from Release URL when needed."""
+    if zip_ref.startswith(("http://", "https://")):
+        downloads_dir = build_root / "_downloads"
+        downloads_dir.mkdir(parents=True, exist_ok=True)
+        dest = downloads_dir / f"{slug}.zip"
+        print(f"Downloading {zip_ref} -> {dest.name}", flush=True)
+        req = urllib.request.Request(
+            zip_ref,
+            headers={"User-Agent": "awesome-ai-generated-websites-builder"},
+        )
+        with urllib.request.urlopen(req, timeout=60) as resp, open(dest, "wb") as out:
+            shutil.copyfileobj(resp, out)
+        return dest
+    return ROOT / zip_ref
+
+
 def build_one(site: dict, repo_name: str, build_root: pathlib.Path) -> None:
     """Extract a single site archive, repair missing assets if needed, and run vite build."""
     slug = site["slug"]
-    zip_path = ROOT / site["zip"]
+    zip_path = resolve_zip_path(site["zip"], slug, build_root)
     print(f"=== Building {slug} from {zip_path.name} ===", flush=True)
 
     work = build_root / slug

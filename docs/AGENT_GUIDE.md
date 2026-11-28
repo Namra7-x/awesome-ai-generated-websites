@@ -1,29 +1,30 @@
 # AI Agent Workflow Guide — Batch Adding New Sites
 
-Use this guide whenever adding a new batch of `.zip` websites to **`awesome-ai-generated-websites`** without downloading existing `archives/*.zip` files to local disk.
+Use this guide whenever adding a new batch of `.zip` websites to **`awesome-ai-generated-websites`**. All `.zip` archives are stored in the [`archives` GitHub Release](https://github.com/Namra7-x/awesome-ai-generated-websites/releases/tag/archives) so the Git repository stays lightweight (< 1 MB).
 
 ---
 
-## 1. Sparse Clone (Zero Old Archives Downloaded)
-
-If the repo is not on disk yet, clone only the metadata and scripts (~50 KB):
+## 1. Clone the Lightweight Repo
 
 ```bash
-git clone --depth=1 --filter=blob:none --sparse https://github.com/Namra7-x/awesome-ai-generated-websites.git
+git clone --depth=1 https://github.com/Namra7-x/awesome-ai-generated-websites.git
 cd awesome-ai-generated-websites
-git sparse-checkout set --no-cone '/*' '!archives/'
 ```
 
 ---
 
-## 2. Add New `.zip` Archives
+## 2. Upload New `.zip` Archives to the `archives` Release
 
-1. Place the new `.zip` files into `archives/` using clean lowercase `kebab-case` names (e.g., `archives/my-new-site.zip`).
-2. Inspect each new `.zip` **without extracting it** (using Python `zipfile`) to get:
+1. Prepare each `.zip` file using clean lowercase `kebab-case` names (e.g., `my-new-site.zip`), without `node_modules/` or `dist/`.
+2. Inspect each new `.zip` (using Python `zipfile`) to verify:
    - Page `<title>` from `index.html`
    - Tech stack from `package.json`
-   - Any missing relative imports or empty image assets (if a zip has 0 images, populate `src/assets/images.ts` or missing image imports with verified HTTP 200 Unsplash URLs matching the site's theme).
-3. **Do not extract `.zip` files locally** — `scripts/build_sites.py` and `.github/workflows/deploy.yml` extract, repair `public/` asset paths (`rewrite_public_paths`), install dependencies, and build all sites on GitHub Actions runners.
+   - Any missing relative imports or empty image assets.
+3. Upload the new `.zip` file(s) to the `archives` GitHub Release:
+   ```bash
+   gh release upload archives path/to/my-new-site.zip --clobber
+   ```
+4. **Do not extract or commit `.zip` files into Git** — `scripts/build_sites.py` downloads each archive from its Release URL during GitHub Actions builds.
 
 ---
 
@@ -37,24 +38,23 @@ git sparse-checkout set --no-cone '/*' '!archives/'
      "tagline": "Concise 1-line description of the site.",
      "category": "Portfolio & Studio",
      "stack": ["React", "Tailwind CSS", "Vite"],
-     "zip": "archives/my-new-site.zip"
+     "zip": "https://github.com/Namra7-x/awesome-ai-generated-websites/releases/download/archives/my-new-site.zip"
    }
    ```
 2. Add matching rows under the appropriate category tables in `README.md`, and update the `Curated_Sites` badge count at the top of `README.md`.
-3. Validate `sites.json` and `scripts/generate_gallery.py` syntax before pushing (`python -m py_compile scripts/generate_gallery.py scripts/build_sites.py`).
+3. Validate `sites.json`, `scripts/generate_gallery.py`, and `scripts/build_sites.py` before pushing:
+   ```bash
+   python -m py_compile scripts/generate_gallery.py scripts/build_sites.py scripts/capture_previews.py
+   ```
 
 ---
 
 ## 4. Commit & Push
 
-Because `archives/` is excluded from sparse checkout, use `--sparse` when staging new `.zip` files:
-
 ```bash
-git add --sparse archives/ sites.json README.md
+git add sites.json README.md
 git commit -m "feat: add <count> new AI-generated websites"
 git push origin main
 ```
 
-GitHub Actions (`.github/workflows/deploy.yml`) will automatically rebuild the showcase gallery and publish all live URLs to `https://namra7-x.github.io/awesome-ai-generated-websites/<slug>/`.
-
-Once pushed, the local folder can be safely deleted to keep disk usage at 0 MB.
+GitHub Actions (`.github/workflows/deploy.yml`) will automatically download the Release archives, build all sites, capture Playwright preview screenshots, generate the showcase gallery, and publish to `https://namra7-x.github.io/awesome-ai-generated-websites/`.

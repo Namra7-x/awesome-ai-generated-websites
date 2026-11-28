@@ -8,7 +8,7 @@
       "tagline": "Product designer portfolio in Chicago with clean editorial layout.",
       "category": "Portfolio & Studio",
       "stack": ["React", "TypeScript", "Vite"],
-      "zip": "archives/bejaman.zip"
+      "zip": "https://github.com/Namra7-x/awesome-ai-generated-websites/releases/download/archives/bejaman.zip"
     },
     {
       "slug": "kai-mercer",
@@ -16,7 +16,7 @@
       "tagline": "Digital design studio & interactive portfolio showcase.",
       "category": "Portfolio & Studio",
       "stack": ["React", "TypeScript", "Vite"],
-      "zip": "archives/kai-mercer.zip"
+      "zip": "https://github.com/Namra7-x/awesome-ai-generated-websites/releases/download/archives/kai-mercer.zip"
     },
     {
       "slug": "dsgners",
@@ -24,7 +24,7 @@
       "tagline": "Online platform and community showcase for modern designers.",
       "category": "Portfolio & Studio",
       "stack": ["React", "Tailwind CSS", "Vite"],
-      "zip": "archives/dsgners.zip"
+      "zip": "https://github.com/Namra7-x/awesome-ai-generated-websites/releases/download/archives/dsgners.zip"
     },
     {
       "slug": "roamkind",
@@ -32,7 +32,7 @@
       "tagline": "Extraordinary journeys, made personal — luxury travel experience.",
       "category": "Travel & Lifestyle",
       "stack": ["React", "TypeScript", "Vite"],
-      "zip": "archives/roamkind.zip"
+      "zip": "https://github.com/Namra7-x/awesome-ai-generated-websites/releases/download/archives/roamkind.zip"
     },
     {
       "slug": "sippa",
@@ -40,7 +40,7 @@
       "tagline": "A new standard of freshness in every sip — beverage brand storefront.",
       "category": "E-Commerce & Brand",
       "stack": ["React", "Tailwind CSS", "Vite"],
-      "zip": "archives/sippa.zip"
+      "zip": "https://github.com/Namra7-x/awesome-ai-generated-websites/releases/download/archives/sippa.zip"
     },
     {
       "slug": "family-industries",
@@ -48,7 +48,7 @@
       "tagline": "Merch Redefined — bold custom apparel and merch landing page.",
       "category": "E-Commerce & Brand",
       "stack": ["React", "Tailwind CSS", "Vite"],
-      "zip": "archives/family-industries.zip"
+      "zip": "https://github.com/Namra7-x/awesome-ai-generated-websites/releases/download/archives/family-industries.zip"
     },
     {
       "slug": "studify",
@@ -56,7 +56,7 @@
       "tagline": "Learn Smarter. Grow Faster. Succeed Anywhere — modern EdTech platform.",
       "category": "SaaS & EdTech",
       "stack": ["React", "Tailwind CSS", "Vite"],
-      "zip": "archives/studify.zip"
+      "zip": "https://github.com/Namra7-x/awesome-ai-generated-websites/releases/download/archives/studify.zip"
     },
     {
       "slug": "moondu",
@@ -64,7 +64,7 @@
       "tagline": "Create new experiences with ways of perfect learning.",
       "category": "SaaS & EdTech",
       "stack": ["React", "Tailwind CSS", "Vite"],
-      "zip": "archives/moondu.zip"
+      "zip": "https://github.com/Namra7-x/awesome-ai-generated-websites/releases/download/archives/moondu.zip"
     },
     {
       "slug": "carbon",
@@ -72,7 +72,7 @@
       "tagline": "Level up your aesthetic experiments — sleek creative tool landing page.",
       "category": "SaaS & EdTech",
       "stack": ["React", "Tailwind CSS", "Vite"],
-      "zip": "archives/carbon.zip"
+      "zip": "https://github.com/Namra7-x/awesome-ai-generated-websites/releases/download/archives/carbon.zip"
     },
     {
       "slug": "star-cats",
@@ -80,7 +80,7 @@
       "tagline": "Tap to earn beyond the stars — playful cosmic web game showcase.",
       "category": "Gaming & Interactive",
       "stack": ["React", "Tailwind CSS", "Vite"],
-      "zip": "archives/star-cats.zip"
+      "zip": "https://github.com/Namra7-x/awesome-ai-generated-websites/releases/download/archives/star-cats.zip"
     },
     {
       "slug": "the-round-up",
@@ -88,7 +88,7 @@
       "tagline": "Pretty Little Marketer — curated editorial marketing hub.",
       "category": "Media & Community",
       "stack": ["React", "Tailwind CSS", "Vite"],
-      "zip": "archives/the-round-up.zip"
+      "zip": "https://github.com/Namra7-x/awesome-ai-generated-websites/releases/download/archives/the-round-up.zip"
     },
     {
       "slug": "amaeya",
@@ -96,7 +96,7 @@
       "tagline": "Empowering conversations that humanize our world.",
       "category": "Media & Community",
       "stack": ["React", "Tailwind CSS", "Vite"],
-      "zip": "archives/amaeya.zip"
+      "zip": "https://github.com/Namra7-x/awesome-ai-generated-websites/releases/download/archives/amaeya.zip"
     }
   ]
 }
