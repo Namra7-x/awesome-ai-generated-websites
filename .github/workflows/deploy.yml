@@ -3,6 +3,10 @@ name: Deploy Showcase to GitHub Pages
 on:
   push:
     branches: ["main"]
+    paths:
+      - "sites.json"
+      - "scripts/**"
+      - ".github/workflows/deploy.yml"
   workflow_dispatch:
 
 permissions:
